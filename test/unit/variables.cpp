@@ -57,6 +57,17 @@ TTS_CASE(
   TTS_EQUAL(c, 3.5);
 };
 
+TTS_CASE("variables with a wide argument seeds every named argument as a wide of hyperduals")
+{
+  auto [ x, y ] = flx::variables<0, 1>(eve::wide<double> {2.5}, -1.0);
+
+  TTS_TYPE_IS((decltype(x)), (eve::wide<flx::hyperdual<double, 2>>));
+  TTS_EQUAL(get<0>(x), eve::wide<double> {2.5});
+  TTS_EQUAL(get<1>(x), eve::wide<double> {1.0});
+  TTS_EQUAL(get<2>(x), eve::wide<double> {0.0});
+  TTS_EQUAL(get<2>(y), eve::wide<double> {1.0});
+};
+
 TTS_CASE("variable<N> of a wide returns a wide of hyperduals seeded in each lane")
 {
   auto broad = flx::variable<2>(eve::wide<double> {2.5});

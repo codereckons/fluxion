@@ -118,9 +118,8 @@ flx::hyperdual<double,2> x{2.5, flx::var};    // 2.5 + e1 + e2, a variable
 Building a variable is called seeding, and @ref flx_seeding gives the forms that seed the arguments
 of a call.
 
-A hyperdual is built from a complete list of components. A single value, a value with `flx::var`,
-the full list of components, and a tuple of the same size are the only ways to build one; a partial
-list is refused:
+A hyperdual is built from a single value, a value with `flx::var`, or the complete list of its
+components. Each value has the base type or an integer type. A partial list does not compile:
 
 ```cpp
 flx::hyperdual<double,2> z{1.0, 2.0, 3.0, 4.0};   // four values for four components

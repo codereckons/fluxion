@@ -12,6 +12,8 @@
 #include <fluxion/types/concepts.hpp>
 #include <fluxion/types/traits.hpp>
 #include <bit>
+#include <concepts>
+#include <utility>
 
 namespace flx
 {
@@ -44,6 +46,8 @@ namespace flx
       return static_cast<unsigned int>(std::bit_width(count) - 1);
     }
 
+    template<typename From, typename To>
+    concept fills = std::same_as<From, To> || (std::integral<From> && !std::same_as<From, bool>);
   }
 
   //! @brief Tag requesting a variable rather than a constant
@@ -78,33 +82,28 @@ namespace flx
     {
     }
 
-    /// Construct a hyperdual constant from a base value
-    template<std::convertible_to<Type> T>
+    /// Construct a hyperdual constant from a base value or an integer
+    template<_::fills<Type> T>
     constexpr hyperdual(T v) noexcept
         : contents {}
     {
       kumi::get<0>(contents) = v;
     }
 
-    /// Construct a hyperdual variable from a base value
-    template<std::convertible_to<Type> T>
+    /// Construct a hyperdual variable from a base value or an integer
+    template<_::fills<Type> T>
     constexpr hyperdual(T v, as_var) noexcept
         : contents(kumi::to_array(_::powersof2<order, Type>()))
     {
       kumi::get<0>(contents) = v;
     }
 
-    /// Construct a hyperdual instance from exactly as many base values as it has components
-    template<std::convertible_to<Type> T0, std::convertible_to<Type>... Ts>
+    /// Construct a hyperdual instance from exactly as many values as it has components, each a
+    /// base value or an integer
+    template<_::fills<Type> T0, _::fills<Type>... Ts>
       requires((1 + sizeof...(Ts)) == static_dimension)
     constexpr hyperdual(T0 v0, Ts... vs) noexcept
         : contents {static_cast<Type>(v0), static_cast<Type>(vs)...}
-    {
-    }
-
-    /// Construct a hyperdual instance from a properly sized product_type
-    constexpr hyperdual(eve::sized_product_type<static_dimension> auto const& vs)
-        : contents(kumi::to_array(vs))
     {
     }
 
@@ -114,14 +113,6 @@ namespace flx
     constexpr hyperdual(hyperdual<Type, M> const& a) noexcept
         : contents(kumi::extract(a.contents, kumi::index<0>, kumi::index<static_dimension>))
     {
-    }
-
-    /// Assign a greater order hyperdual to another
-    template<concepts::hyperdual T>
-    constexpr hyperdual& operator=(T const& a) noexcept
-      requires(T::static_dimension > static_dimension)
-    {
-      return (*this = hyperdual {kumi::extract(a, kumi::index<0>, kumi::index<static_dimension>)});
     }
 
     //==================================================================================================================
@@ -226,13 +217,8 @@ namespace flx
   //! @related hyperdual
   //! @{
   //====================================================================================================================
-  /// Deduction guide from a product type whose component count names an order
-  template<eve::product_type Tuple>
-    requires(std::has_single_bit(kumi::size_v<Tuple>))
-  hyperdual(Tuple const&) -> hyperdual<kumi::element_t<0, Tuple>, _::order_of(kumi::size_v<Tuple>)>;
-
   /// Deduction guide from a sequence of values whose count names an order
-  template<typename T0, std::convertible_to<T0>... Ts>
+  template<typename T0, _::fills<T0>... Ts>
     requires(sizeof...(Ts) > 0 && std::has_single_bit(1 + sizeof...(Ts)))
   hyperdual(T0, Ts...) -> hyperdual<T0, _::order_of(1 + sizeof...(Ts))>;
   //====================================================================================================================

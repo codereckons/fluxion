@@ -61,7 +61,7 @@ namespace flx
   {
     auto d          = _::powersof2<Ord, T>();
     kumi::get<0>(d) = v;
-    return as_hyperdual_n_t<Ord, T> {d};
+    return kumi::apply([](auto const&... c) { return as_hyperdual_n_t<Ord, T> {c...}; }, d);
   }
 
   //====================================================================================================================
@@ -94,7 +94,8 @@ namespace flx
       return kumi::tuple {[ & ]<std::size_t Q>(kumi::index_t<Q>)
                           {
                             if constexpr(((Is == Q) || ...))
-                              return r_t {_::seed_of<Q, Is...>(b_t(kumi::get<Q>(values)))};
+                              return kumi::apply([](auto const&... c) { return r_t {c...}; },
+                                                 _::seed_of<Q, Is...>(b_t(kumi::get<Q>(values))));
                             else return kumi::get<Q>(values);
                           }(kumi::index<P>)...};
     }(std::index_sequence_for<Xs...> {});
