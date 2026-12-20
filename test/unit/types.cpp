@@ -9,7 +9,7 @@
 
 #include <sstream>
 
-TTS_CASE_TPL("A hyperdual carries two components per order", flx::scalar_real_types)
+TTS_CASE_TPL("hyperdual<T, N> has 2^N components of type T", flx::scalar_real_types)
 <typename T>(tts::type<T>)
 {
   TTS_CONSTEXPR_EQUAL((flx::hyperdual<T, 1>::static_dimension), 2);
@@ -29,7 +29,7 @@ TTS_CASE_TPL("A hyperdual carries two components per order", flx::scalar_real_ty
   TTS_CONSTEXPR_EQUAL((sizeof(eve::wide<flx::hyperdual<T, 2>>)), 4 * sizeof(eve::wide<T>));
 };
 
-TTS_CASE("The guides read an order out of a count of values")
+TTS_CASE("The deduction guides deduce an order equal to log2 of the value count")
 {
   // The second parameter is the order, not the number of components.
   TTS_TYPE_IS((decltype(flx::hyperdual {1.0, 2.0})), (flx::hyperdual<double, 1>));
@@ -40,7 +40,7 @@ TTS_CASE("The guides read an order out of a count of values")
               (flx::hyperdual<double, 2>));
 };
 
-TTS_CASE("A constant and a variable differ by what sits in front of the units")
+TTS_CASE("A constant has zero derivatives, and a variable has a 1 in each single-unit component")
 {
   // Bit i of a component index says the component carries unit i.
   flx::hyperdual<double, 2> constant(2.5);
@@ -57,7 +57,7 @@ TTS_CASE("A constant and a variable differ by what sits in front of the units")
   TTS_EQUAL(get<3>(variable), 0.0);
 };
 
-TTS_CASE("The wide form broadcasts and reads back the same way")
+TTS_CASE("A wide built from a hyperdual broadcasts each component")
 {
   flx::hyperdual<double, 2>            variable(2.5, flx::as_var {});
   eve::wide<flx::hyperdual<double, 2>> broad(variable);
@@ -67,7 +67,7 @@ TTS_CASE("The wide form broadcasts and reads back the same way")
   TTS_EQUAL(get<3>(broad), eve::wide<double> {0.0});
 };
 
-TTS_CASE("A hyperdual streams as a sum over its units")
+TTS_CASE("operator<< prints a hyperdual as a sum of unit terms")
 {
   flx::hyperdual<double, 2> variable(2.5, flx::as_var {});
   std::ostringstream        stream;

@@ -18,7 +18,8 @@ constexpr bool mixes                   = requires { typename flx::as_hyperdual<T
 template<unsigned int Ord> using order = std::integral_constant<unsigned int, Ord>;
 using orders                           = tts::types<order<1>, order<2>, order<3>, order<4>>;
 
-TTS_CASE_TPL("A base value joins the algebra it meets", orders)
+TTS_CASE_TPL("as_hyperdual_t of a hyperdual and a base value is the hyperdual at the value's width",
+             orders)
 <typename O>(tts::type<O>)
 {
   using hd = flx::hyperdual<double, O::value>;
@@ -57,7 +58,7 @@ template<unsigned int M, unsigned int N> void narrowing()
       (widened<double, lo>));
 }
 
-TTS_CASE("Two algebras of different orders meet at the smaller one")
+TTS_CASE("as_hyperdual_t of two hyperduals takes the smaller order")
 {
   narrowing<1, 2>();
   narrowing<1, 4>();
@@ -66,7 +67,7 @@ TTS_CASE("Two algebras of different orders meet at the smaller one")
   narrowing<4, 4>();
 };
 
-TTS_CASE("Base values alone are read at the widest order")
+TTS_CASE("as_hyperdual_t of base values alone takes max_order")
 {
   TTS_TYPE_IS((flx::as_hyperdual_t<double, double>), (flx::hyperdual<double, flx::max_order>));
   TTS_TYPE_IS((flx::as_hyperdual_t<float, float>), (flx::hyperdual<float, flx::max_order>));
@@ -74,7 +75,7 @@ TTS_CASE("Base values alone are read at the widest order")
               (widened<double, flx::hyperdual<double, flx::max_order>>));
 };
 
-TTS_CASE("Two arguments have to agree on their element and on their lanes")
+TTS_CASE("as_hyperdual_t is defined only when the structured arguments share an element type")
 {
   TTS_CONSTEXPR_EXPECT((mixes<wide_of<double>, flx::hyperdual<double, 2>>));
   TTS_CONSTEXPR_EXPECT_NOT((mixes<wide_of<double>, wide_of<float>>));
@@ -105,7 +106,7 @@ template<typename A, typename B> void follows_eve()
 template<typename A, typename... Ts> void row() { (follows_eve<A, Ts>(), ...); }
 template<typename... Ts> void             square() { (row<Ts, Ts...>(), ...); }
 
-TTS_CASE("Every pair of base values answers what EVE answers")
+TTS_CASE("as_hyperdual_t of two base values is defined exactly when eve::add accepts them")
 {
   square<double,
          float,
@@ -117,7 +118,7 @@ TTS_CASE("Every pair of base values answers what EVE answers")
          eve::wide<float, 2>>();
 };
 
-TTS_CASE("The rule fluxion does not follow")
+TTS_CASE("eve::add accepts a wide of float and a lone double")
 {
   // EVE brings a lone double down to float against a wide of floats. The refusals above decline to
   // do that to an algebra, and this stops compiling the day EVE declines it too.
