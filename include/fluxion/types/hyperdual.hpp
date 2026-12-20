@@ -89,7 +89,7 @@ namespace flx
     /// Construct a hyperdual variable from a base value
     template<std::convertible_to<Type> T>
     constexpr hyperdual(T v, as_var) noexcept
-        : contents(_::powersof2<order, Type>())
+        : contents(kumi::to_array(_::powersof2<order, Type>()))
     {
       kumi::get<0>(contents) = v;
     }
@@ -104,7 +104,7 @@ namespace flx
 
     /// Construct a hyperdual instance from a properly sized product_type
     constexpr hyperdual(eve::sized_product_type<static_dimension> auto const& vs)
-        : contents {vs}
+        : contents(kumi::to_array(vs))
     {
     }
 
