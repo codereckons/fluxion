@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -44,13 +47,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -67,7 +72,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">fluxion<span id="projectnumber">&#160;v0.1.0</span>
    </div>
@@ -141,17 +146,14 @@ $(function(){initNavTree('structflx_1_1hyperdual.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#ad4a8aa2eda7859f0d815ab51d6854c2f">hyperdual</a>() noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a5da0a2da1f6ea132148226407bf073de">hyperdual</a>(T v) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a6a2b86643e08d12d2eaec186430db0f3">hyperdual</a>(T v, as_var) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a525278fbe0d2ff74c30fb113f5671645">hyperdual</a>(T0 v0, Ts... vs) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a24e249ec75b473f154385f820190ba15">hyperdual</a>(eve::sized_product_type&lt; static_dimension &gt; auto const &amp;vs)</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a1aa1b81d5d7241bec2fb712492a50fb5">hyperdual</a>(hyperdual&lt; Type, M &gt; const &amp;a) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a756774a48a2b045ee2c3eae20287164a">hyperdual</a>(Tuple const &amp;) -&gt; hyperdual&lt; kumi::element_t&lt; 0, Tuple &gt;, fluxion_implementation_defined(kumi::size_v&lt; Tuple &gt;)&gt;</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">related</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual_a525278fbe0d2ff74c30fb113f5671645.html#a525278fbe0d2ff74c30fb113f5671645">hyperdual</a>(T0 v0, Ts... vs) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a1aa1b81d5d7241bec2fb712492a50fb5">hyperdual</a>(hyperdual&lt; Type, M &gt; const &amp;a) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a80d3156783ba2282cd7701f61ad30d92">hyperdual</a>(T0, Ts...) -&gt; hyperdual&lt; T0, fluxion_implementation_defined(1+sizeof...(Ts))&gt;</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">related</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#aa028e63da206d36135109176167899a7">operator++</a>() noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a0ec23a5dcfb9af3f33cbd7f5b86a9932">operator++</a>(int) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#a586e3b3f55b9d91e3af74a0f2875a182">operator--</a>() noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#af63cc621c6a7a01f84f71c245c659d27">operator--</a>(int) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structflx_1_1hyperdual_a1d50add5f2f5370f64b20919751ccdcf.html#a1d50add5f2f5370f64b20919751ccdcf">operator&lt;&lt;</a>(std::basic_ostream&lt; C, Ct &gt; &amp;os, CD const &amp;z)</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">related</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structflx_1_1hyperdual.html#afa38ece4a318fe8f2c47eba0c6c66e05">operator=</a>(T const &amp;a) noexcept</td><td class="entry"><a class="el" href="structflx_1_1hyperdual.html">flx::hyperdual&lt; Type, Ord &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

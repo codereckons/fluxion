@@ -30,13 +30,6 @@
       <type>constexpr</type>
       <name>hyperdual</name>
       <anchorfile>structflx_1_1hyperdual.html</anchorfile>
-      <anchor>a24e249ec75b473f154385f820190ba15</anchor>
-      <arglist>(eve::sized_product_type&lt; static_dimension &gt; auto const &amp;vs)</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr</type>
-      <name>hyperdual</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
       <anchor>a1aa1b81d5d7241bec2fb712492a50fb5</anchor>
       <arglist>(hyperdual&lt; Type, M &gt; const &amp;a) noexcept</arglist>
     </member>
@@ -57,7 +50,7 @@
     <member kind="function">
       <type>constexpr</type>
       <name>hyperdual</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
+      <anchorfile>structflx_1_1hyperdual_a525278fbe0d2ff74c30fb113f5671645.html</anchorfile>
       <anchor>a525278fbe0d2ff74c30fb113f5671645</anchor>
       <arglist>(T0 v0, Ts... vs) noexcept</arglist>
     </member>
@@ -90,20 +83,6 @@
       <arglist>(int) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>constexpr hyperdual &amp;</type>
-      <name>operator=</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
-      <anchor>afa38ece4a318fe8f2c47eba0c6c66e05</anchor>
-      <arglist>(T const &amp;a) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>hyperdual</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
-      <anchor>a756774a48a2b045ee2c3eae20287164a</anchor>
-      <arglist>(Tuple const &amp;) -&gt; hyperdual&lt; kumi::element_t&lt; 0, Tuple &gt;, fluxion_implementation_defined(kumi::size_v&lt; Tuple &gt;)&gt;</arglist>
-    </member>
-    <member kind="function">
       <type></type>
       <name>hyperdual</name>
       <anchorfile>structflx_1_1hyperdual.html</anchorfile>
@@ -116,13 +95,6 @@
       <anchorfile>structflx_1_1hyperdual_a1d50add5f2f5370f64b20919751ccdcf.html</anchorfile>
       <anchor>a1d50add5f2f5370f64b20919751ccdcf</anchor>
       <arglist>(std::basic_ostream&lt; C, Ct &gt; &amp;os, CD const &amp;z)</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>hyperdual</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
-      <anchor>a756774a48a2b045ee2c3eae20287164a</anchor>
-      <arglist>(Tuple const &amp;) -&gt; hyperdual&lt; kumi::element_t&lt; 0, Tuple &gt;, fluxion_implementation_defined(kumi::size_v&lt; Tuple &gt;)&gt;</arglist>
     </member>
     <member kind="function">
       <type></type>

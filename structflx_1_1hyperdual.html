@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -44,13 +47,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -67,7 +72,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">fluxion<span id="projectnumber">&#160;v0.1.0</span>
    </div>
@@ -149,25 +154,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad4a8aa2eda7859f0d815ab51d6854c2f" id="r_ad4a8aa2eda7859f0d815ab51d6854c2f"><td class="memItemLeft"><a id="ad4a8aa2eda7859f0d815ab51d6854c2f" name="ad4a8aa2eda7859f0d815ab51d6854c2f"></a>
 constexpr&#160;</td><td class="memItemRight"><b>hyperdual</b> () noexcept</td></tr>
 <tr class="memdesc:ad4a8aa2eda7859f0d815ab51d6854c2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default hyperdual constructor. <br /></td></tr>
-<tr class="memitem:a24e249ec75b473f154385f820190ba15" id="r_a24e249ec75b473f154385f820190ba15"><td class="memItemLeft"><a id="a24e249ec75b473f154385f820190ba15" name="a24e249ec75b473f154385f820190ba15"></a>
-constexpr&#160;</td><td class="memItemRight"><b>hyperdual</b> (eve::sized_product_type&lt; static_dimension &gt; auto const &amp;vs)</td></tr>
-<tr class="memdesc:a24e249ec75b473f154385f820190ba15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a hyperdual instance from a properly sized product_type. <br /></td></tr>
 <tr class="memitem:a1aa1b81d5d7241bec2fb712492a50fb5" id="r_a1aa1b81d5d7241bec2fb712492a50fb5"><td class="memTemplParams" colspan="2"><a id="a1aa1b81d5d7241bec2fb712492a50fb5" name="a1aa1b81d5d7241bec2fb712492a50fb5"></a>
 template&lt;unsigned int M&gt; </td></tr>
 <tr class="memitem:a1aa1b81d5d7241bec2fb712492a50fb5 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>hyperdual</b> (hyperdual&lt; Type, M &gt; const &amp;a) noexcept</td></tr>
 <tr class="memdesc:a1aa1b81d5d7241bec2fb712492a50fb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a hyperdual instance from an hyperdual of greater order. <br /></td></tr>
 <tr class="memitem:a5da0a2da1f6ea132148226407bf073de" id="r_a5da0a2da1f6ea132148226407bf073de"><td class="memTemplParams" colspan="2"><a id="a5da0a2da1f6ea132148226407bf073de" name="a5da0a2da1f6ea132148226407bf073de"></a>
-template&lt;std::convertible_to&lt; Type &gt; T&gt; </td></tr>
+template&lt;fluxion_implementation_defined T&gt; </td></tr>
 <tr class="memitem:a5da0a2da1f6ea132148226407bf073de template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>hyperdual</b> (T v) noexcept</td></tr>
-<tr class="memdesc:a5da0a2da1f6ea132148226407bf073de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a hyperdual constant from a base value. <br /></td></tr>
+<tr class="memdesc:a5da0a2da1f6ea132148226407bf073de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a hyperdual constant from a base value or an integer. <br /></td></tr>
 <tr class="memitem:a6a2b86643e08d12d2eaec186430db0f3" id="r_a6a2b86643e08d12d2eaec186430db0f3"><td class="memTemplParams" colspan="2"><a id="a6a2b86643e08d12d2eaec186430db0f3" name="a6a2b86643e08d12d2eaec186430db0f3"></a>
-template&lt;std::convertible_to&lt; Type &gt; T&gt; </td></tr>
+template&lt;fluxion_implementation_defined T&gt; </td></tr>
 <tr class="memitem:a6a2b86643e08d12d2eaec186430db0f3 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>hyperdual</b> (T v, <a class="el" href="structflx_1_1as__var.html">as_var</a>) noexcept</td></tr>
-<tr class="memdesc:a6a2b86643e08d12d2eaec186430db0f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a hyperdual variable from a base value. <br /></td></tr>
-<tr class="memitem:a525278fbe0d2ff74c30fb113f5671645" id="r_a525278fbe0d2ff74c30fb113f5671645"><td class="memTemplParams" colspan="2"><a id="a525278fbe0d2ff74c30fb113f5671645" name="a525278fbe0d2ff74c30fb113f5671645"></a>
-template&lt;std::convertible_to&lt; Type &gt; T0, std::convertible_to&lt; Type &gt;... Ts&gt; </td></tr>
-<tr class="memitem:a525278fbe0d2ff74c30fb113f5671645 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>hyperdual</b> (T0 v0, Ts... vs) noexcept</td></tr>
-<tr class="memdesc:a525278fbe0d2ff74c30fb113f5671645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a hyperdual instance from exactly as many base values as it has components. <br /></td></tr>
+<tr class="memdesc:a6a2b86643e08d12d2eaec186430db0f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a hyperdual variable from a base value or an integer. <br /></td></tr>
+<tr class="memitem:a525278fbe0d2ff74c30fb113f5671645" id="r_a525278fbe0d2ff74c30fb113f5671645"><td class="memTemplParams" colspan="2">template&lt;fluxion_implementation_defined T0, fluxion_implementation_defined... Ts&gt; </td></tr>
+<tr class="memitem:a525278fbe0d2ff74c30fb113f5671645 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="structflx_1_1hyperdual_a525278fbe0d2ff74c30fb113f5671645.html#a525278fbe0d2ff74c30fb113f5671645">hyperdual</a> (T0 v0, Ts... vs) noexcept</td></tr>
 <tr class="memitem:aa028e63da206d36135109176167899a7" id="r_aa028e63da206d36135109176167899a7"><td class="memItemLeft"><a id="aa028e63da206d36135109176167899a7" name="aa028e63da206d36135109176167899a7"></a>
 FLX_ABI auto &amp;&#160;</td><td class="memItemRight"><b>operator++</b> () noexcept</td></tr>
 <tr class="memdesc:aa028e63da206d36135109176167899a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-incrementation operator. <br /></td></tr>
@@ -180,23 +180,14 @@ FLX_ABI auto &amp;&#160;</td><td class="memItemRight"><b>operator--</b> () noexc
 <tr class="memitem:af63cc621c6a7a01f84f71c245c659d27" id="r_af63cc621c6a7a01f84f71c245c659d27"><td class="memItemLeft"><a id="af63cc621c6a7a01f84f71c245c659d27" name="af63cc621c6a7a01f84f71c245c659d27"></a>
 FLX_ABI auto&#160;</td><td class="memItemRight"><b>operator--</b> (int) noexcept</td></tr>
 <tr class="memdesc:af63cc621c6a7a01f84f71c245c659d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-decrementation operator. <br /></td></tr>
-<tr class="memitem:afa38ece4a318fe8f2c47eba0c6c66e05" id="r_afa38ece4a318fe8f2c47eba0c6c66e05"><td class="memTemplParams" colspan="2"><a id="afa38ece4a318fe8f2c47eba0c6c66e05" name="afa38ece4a318fe8f2c47eba0c6c66e05"></a>
-template&lt;concepts::hyperdual T&gt; <br />
-requires (T::static_dimension &gt; static_dimension)</td></tr>
-<tr class="memitem:afa38ece4a318fe8f2c47eba0c6c66e05 template"><td class="memItemLeft">constexpr <a class="el" href="#ad4a8aa2eda7859f0d815ab51d6854c2f">hyperdual</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (T const &amp;a) noexcept</td></tr>
-<tr class="memdesc:afa38ece4a318fe8f2c47eba0c6c66e05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign a greater order hyperdual to another. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
 <tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
 </td></tr>
 <tr id="related-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Deduction Guides</div></td></tr>
-<tr class="memitem:a756774a48a2b045ee2c3eae20287164a" id="r_a756774a48a2b045ee2c3eae20287164a"><td class="memTemplParams" colspan="2"><a id="a756774a48a2b045ee2c3eae20287164a" name="a756774a48a2b045ee2c3eae20287164a"></a>
-template&lt;eve::product_type Tuple&gt; </td></tr>
-<tr class="memitem:a756774a48a2b045ee2c3eae20287164a template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>hyperdual</b> (Tuple const &amp;) -&gt; hyperdual&lt; kumi::element_t&lt; 0, Tuple &gt;, fluxion_implementation_defined(kumi::size_v&lt; Tuple &gt;)&gt;</td></tr>
-<tr class="memdesc:a756774a48a2b045ee2c3eae20287164a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduction guide from a product type whose component count names an order. <br /></td></tr>
 <tr class="memitem:a80d3156783ba2282cd7701f61ad30d92" id="r_a80d3156783ba2282cd7701f61ad30d92"><td class="memTemplParams" colspan="2"><a id="a80d3156783ba2282cd7701f61ad30d92" name="a80d3156783ba2282cd7701f61ad30d92"></a>
-template&lt;typename T0, std::convertible_to&lt; T0 &gt;... Ts&gt; </td></tr>
+template&lt;typename T0, fluxion_implementation_defined... Ts&gt; </td></tr>
 <tr class="memitem:a80d3156783ba2282cd7701f61ad30d92 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>hyperdual</b> (T0, Ts...) -&gt; hyperdual&lt; T0, fluxion_implementation_defined(1+sizeof...(Ts))&gt;</td></tr>
 <tr class="memdesc:a80d3156783ba2282cd7701f61ad30d92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduction guide from a sequence of values whose count names an order. <br /></td></tr>
 <tr id="related-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Streaming Operators</div></td></tr>

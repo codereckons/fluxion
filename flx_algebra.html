@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -44,13 +47,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -67,7 +72,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">fluxion<span id="projectnumber">&#160;v0.1.0</span>
    </div>
@@ -149,7 +154,7 @@ Dual numbers</h1>
 </p>
 <p>The construction is that of the complex step, with \(\varepsilon^2 = 0\) in place of \(i^2 = -1\). No \(h\) has to be chosen, and nothing cancels: the coefficient of \(\varepsilon\) is the derivative, rounded as the value is. In the library, such a number is an instance of a type carrying its order:</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="structflx_1_1hyperdual.html">flx::hyperdual&lt;double,1&gt;</a> z{2.5, 1.0};   <span class="comment">// 2.5 + e1</span></div>
-<div class="ttc" id="astructflx_1_1hyperdual_html"><div class="ttname"><a href="structflx_1_1hyperdual.html">flx::hyperdual</a></div><div class="ttdoc">hyperdual numbers main abstraction It is built so that all operations can be done in a streamlined fa...</div><div class="ttdef"><b>Definition</b> hyperdual.hpp:68</div></div>
+<div class="ttc" id="astructflx_1_1hyperdual_html"><div class="ttname"><a href="structflx_1_1hyperdual.html">flx::hyperdual</a></div><div class="ttdoc">hyperdual numbers main abstraction It is built so that all operations can be done in a streamlined fa...</div><div class="ttdef"><b>Definition</b> hyperdual.hpp:72</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="flx_n_units"></a>
 Hyperdual numbers</h1>
 <p>A second unit \(\varepsilon_2\) adds the product \(\varepsilon_1\varepsilon_2\), which does not vanish since the two units are distinct. Its coefficient holds the second derivative. Let \(\varepsilon_1, \dots, \varepsilon_n\) commute with each other and with the reals, and let each square to zero. The algebra they generate is</p>
@@ -197,9 +202,9 @@ Constants and variables</h1>
 <p>An element carrying no nilpotent part is a constant: differentiating anything with respect to it returns zero. An element carrying a coefficient of one on every unit is a variable: derivatives are taken with respect to it.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="structflx_1_1hyperdual.html">flx::hyperdual&lt;double,2&gt;</a> k{2.5};              <span class="comment">// 2.5, a constant</span></div>
 <div class="line"><a class="code hl_class" href="structflx_1_1hyperdual.html">flx::hyperdual&lt;double,2&gt;</a> x{2.5, <a class="code hl_variable" href="group__types.html#ga02fcc261be278ce3a28010fe7f07b998">flx::var</a>};    <span class="comment">// 2.5 + e1 + e2, a variable</span></div>
-<div class="ttc" id="agroup__types_html_ga02fcc261be278ce3a28010fe7f07b998"><div class="ttname"><a href="group__types.html#ga02fcc261be278ce3a28010fe7f07b998">flx::var</a></div><div class="ttdeci">constexpr as_var var</div><div class="ttdoc">The tag instance, ready to pass.</div><div class="ttdef"><b>Definition</b> hyperdual.hpp:58</div></div>
+<div class="ttc" id="agroup__types_html_ga02fcc261be278ce3a28010fe7f07b998"><div class="ttname"><a href="group__types.html#ga02fcc261be278ce3a28010fe7f07b998">flx::var</a></div><div class="ttdeci">constexpr as_var var</div><div class="ttdoc">The tag instance, ready to pass.</div><div class="ttdef"><b>Definition</b> hyperdual.hpp:62</div></div>
 </div><!-- fragment --><p>Building a variable is called seeding, and <a class="el" href="flx_seeding.html" title="Seeding and Reading">Seeding and Reading</a> gives the forms that seed the arguments of a call.</p>
-<p>A hyperdual is built from a complete list of components. A single value, a value with <span class="tt"><a class="el" href="group__types.html#ga02fcc261be278ce3a28010fe7f07b998" title="The tag instance, ready to pass.">flx::var</a></span>, the full list of components, and a tuple of the same size are the only ways to build one; a partial list is refused:</p>
+<p>A hyperdual is built from a single value, a value with <span class="tt"><a class="el" href="group__types.html#ga02fcc261be278ce3a28010fe7f07b998" title="The tag instance, ready to pass.">flx::var</a></span>, or the complete list of its components. Each value has the base type or an integer type. A partial list does not compile:</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="structflx_1_1hyperdual.html">flx::hyperdual&lt;double,2&gt;</a> z{1.0, 2.0, 3.0, 4.0};   <span class="comment">// four values for four components</span></div>
 <div class="line"><a class="code hl_class" href="structflx_1_1hyperdual.html">flx::hyperdual&lt;double,2&gt;</a> w{1.0, 2.0};             <span class="comment">// refused at compile time</span></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Completing with zeros would state that the missing derivatives vanish, which is an assertion about the function rather than a convention about storage.</dd></dl>
