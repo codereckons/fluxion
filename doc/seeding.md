@@ -10,8 +10,8 @@ Three calls seed a value:
   + `flx::variable`, over a single value;
   + the constructor `hyperdual<T, Ord>{v, flx::var}`, which builds what `flx::variable` returns.
 
-No other operation seeds: an operation on seeded elements propagates their units, and an element
-built from a tuple takes the components written in it.
+Only these three calls seed a value. An operation on seeded elements propagates their units, and an
+element built from a list of components takes the values written in it.
 
 # Differentiation list {#flx_assignment}
 
