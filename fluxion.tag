@@ -85,9 +85,9 @@
     <member kind="function">
       <type></type>
       <name>hyperdual</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
-      <anchor>a80d3156783ba2282cd7701f61ad30d92</anchor>
-      <arglist>(T0, Ts...) -&gt; hyperdual&lt; T0, fluxion_implementation_defined(1+sizeof...(Ts))&gt;</arglist>
+      <anchorfile>structflx_1_1hyperdual_a9379f830ca13875c00fb521fb2d1ef44.html</anchorfile>
+      <anchor>a9379f830ca13875c00fb521fb2d1ef44</anchor>
+      <arglist>(T0, Ts...) -&gt; hyperdual&lt; fluxion_implementation_defined, fluxion_implementation_defined(1+sizeof...(Ts))&gt;</arglist>
     </member>
     <member kind="function">
       <type>auto &amp;</type>
@@ -99,9 +99,9 @@
     <member kind="function">
       <type></type>
       <name>hyperdual</name>
-      <anchorfile>structflx_1_1hyperdual.html</anchorfile>
-      <anchor>a80d3156783ba2282cd7701f61ad30d92</anchor>
-      <arglist>(T0, Ts...) -&gt; hyperdual&lt; T0, fluxion_implementation_defined(1+sizeof...(Ts))&gt;</arglist>
+      <anchorfile>structflx_1_1hyperdual_a9379f830ca13875c00fb521fb2d1ef44.html</anchorfile>
+      <anchor>a9379f830ca13875c00fb521fb2d1ef44</anchor>
+      <arglist>(T0, Ts...) -&gt; hyperdual&lt; fluxion_implementation_defined, fluxion_implementation_defined(1+sizeof...(Ts))&gt;</arglist>
     </member>
     <member kind="function">
       <type>auto &amp;</type>

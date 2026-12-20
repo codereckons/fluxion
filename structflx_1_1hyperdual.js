@@ -9,6 +9,6 @@ var structflx_1_1hyperdual =
     [ "operator++", "structflx_1_1hyperdual.html#a0ec23a5dcfb9af3f33cbd7f5b86a9932", null ],
     [ "operator--", "structflx_1_1hyperdual.html#a586e3b3f55b9d91e3af74a0f2875a182", null ],
     [ "operator--", "structflx_1_1hyperdual.html#af63cc621c6a7a01f84f71c245c659d27", null ],
-    [ "hyperdual", "structflx_1_1hyperdual.html#a80d3156783ba2282cd7701f61ad30d92", null ],
+    [ "hyperdual", "structflx_1_1hyperdual_a9379f830ca13875c00fb521fb2d1ef44.html#a9379f830ca13875c00fb521fb2d1ef44", null ],
     [ "operator<<", "structflx_1_1hyperdual_a1d50add5f2f5370f64b20919751ccdcf.html#a1d50add5f2f5370f64b20919751ccdcf", null ]
 ];
