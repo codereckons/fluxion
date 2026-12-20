@@ -37,13 +37,17 @@ TTS_CASE("The deduction guides deduce an order equal to log2 of the value count"
   TTS_TYPE_IS((decltype(flx::hyperdual {1.0f, 2.0f, 3.0f, 4.0f})), (flx::hyperdual<float, 2>));
 };
 
-TTS_CASE("The deduction guide takes its base type from the first value")
+TTS_CASE("The deduction guide deduces the base type from the values that are not integers")
 {
   double high = 1.0;
   float  low  = 2.0f;
 
   TTS_TYPE_IS((decltype(flx::hyperdual {1.5f, 2})), (flx::hyperdual<float, 1>));
+  TTS_TYPE_IS((decltype(flx::hyperdual {1, 2.5})), (flx::hyperdual<double, 1>));
+  TTS_TYPE_IS((decltype(flx::hyperdual {1, 2, 3.5f, 4})), (flx::hyperdual<float, 2>));
+  TTS_TYPE_IS((decltype(flx::hyperdual {1, 2})), (flx::hyperdual<int, 1>));
   TTS_EXPECT_NOT_COMPILES(high, low, { (flx::hyperdual {high, low}); });
+  TTS_EXPECT_NOT_COMPILES(high, low, { (flx::hyperdual {1, high, 3, low}); });
 };
 
 TTS_CASE("The value list constructor takes base values and integers")

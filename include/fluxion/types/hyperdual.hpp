@@ -13,6 +13,7 @@
 #include <fluxion/types/traits.hpp>
 #include <bit>
 #include <concepts>
+#include <type_traits>
 #include <utility>
 
 namespace flx
@@ -46,8 +47,20 @@ namespace flx
       return static_cast<unsigned int>(std::bit_width(count) - 1);
     }
 
+    template<typename T>
+    concept integer = std::integral<T> && !std::same_as<T, bool>;
+
     template<typename From, typename To>
-    concept fills = std::same_as<From, To> || (std::integral<From> && !std::same_as<From, bool>);
+    concept fills = std::same_as<From, To> || integer<From>;
+
+    template<typename... Ts>
+    inline constexpr std::size_t real_at =
+        kumi::locate(kumi::tuple<std::type_identity<Ts>...> {},
+                     []<typename T>(std::type_identity<T>) { return !integer<T>; });
+
+    template<typename... Ts>
+    using base_of_t =
+        kumi::element_t<(real_at<Ts...> < sizeof...(Ts) ? real_at<Ts...> : 0), kumi::tuple<Ts...>>;
   }
 
   //! @brief Tag requesting a variable rather than a constant
@@ -217,10 +230,13 @@ namespace flx
   //! @related hyperdual
   //! @{
   //====================================================================================================================
-  /// Deduction guide from a sequence of values whose count names an order
-  template<typename T0, _::fills<T0>... Ts>
-    requires(sizeof...(Ts) > 0 && std::has_single_bit(1 + sizeof...(Ts)))
-  hyperdual(T0, Ts...) -> hyperdual<T0, _::order_of(1 + sizeof...(Ts))>;
+  /// Deduction guide from a value list, whose count determines the order and whose non-integer
+  /// values determine the base type
+  template<typename T0, typename... Ts>
+    requires(sizeof...(Ts) > 0 && std::has_single_bit(1 + sizeof...(Ts)) &&
+             _::fills<T0, _::base_of_t<T0, Ts...>> &&
+             (_::fills<Ts, _::base_of_t<T0, Ts...>> && ...))
+  hyperdual(T0, Ts...) -> hyperdual<_::base_of_t<T0, Ts...>, _::order_of(1 + sizeof...(Ts))>;
   //====================================================================================================================
   //! @}
   //====================================================================================================================
