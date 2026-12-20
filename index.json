@@ -34,5 +34,23 @@
   "peak_kib": 346184,
   "sha": "9396a0d39f04e513426c94bda80a92a63e064c8b",
   "units": 4
+ },
+ {
+  "branch": "main",
+  "cpu_us": 10539627,
+  "date": "2026-12-20T19:00:10Z",
+  "link_cpu_us": 136735,
+  "link_peak_kib": 77128,
+  "links": 4,
+  "modules": {
+   "unit": {
+    "cpu_us": 10539627,
+    "peak_kib": 360876,
+    "units": 4
+   }
+  },
+  "peak_kib": 360876,
+  "sha": "a16550b18377343b5d9441eabb8d38d25e55fbdc",
+  "units": 4
  }
 ]

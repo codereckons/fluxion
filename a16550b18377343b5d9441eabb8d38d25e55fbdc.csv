@@ -1,0 +1,8 @@
+"clang","test/CMakeFiles/unit.truncation.exe.dir/Debug/unit/truncation.cpp.o",2753327,2573371,313900
+"clang","test/CMakeFiles/unit.traits.exe.dir/Debug/unit/traits.cpp.o",3135846,2905931,360876
+"clang","test/CMakeFiles/unit.types.exe.dir/Debug/unit/types.cpp.o",2766977,2586044,316564
+"ld","unit/Debug/unit.traits.exe",52958,32322,76460
+"ld","unit/Debug/unit.truncation.exe",58135,33630,76504
+"ld","unit/Debug/unit.types.exe",58583,34753,77128
+"clang","test/CMakeFiles/unit.variables.exe.dir/Debug/unit/variables.cpp.o",2659227,2474281,313376
+"ld","unit/Debug/unit.variables.exe",57047,36030,76460
